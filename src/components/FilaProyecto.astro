@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 import LogoDeProyecto from "@/components/LogoDeProyecto.astro";
 import { idiomaDeLaRuta, rutaEn } from "@/i18n/rutas";
-import { tecnologiaBase, type Proyecto } from "@/lib/trayectoria";
+import { esPaquete, tecnologiaBase, type Proyecto } from "@/lib/trayectoria";
 
 interface Props {
   proyecto: Proyecto;
@@ -24,7 +24,11 @@ const anio = proyecto.startDate?.slice(0, 4);
 ---
 
 <article class="group relative flex items-start gap-4 py-5">
-  <LogoDeProyecto id={proyecto.id} class="size-11" />
+  <LogoDeProyecto
+    id={proyecto.id}
+    class="size-11"
+    isSimbolo={esPaquete(proyecto)}
+  />
   <div class="min-w-0 flex-1">
     <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <h2 class="font-display group-hover:text-acento text-lg font-semibold transition-colors">
