@@ -16,6 +16,20 @@ const PAQUETES = [
     url: "https://packagist.org/packages/abitechdev/antibot-laravel",
   },
   {
+    nombre: "abitech-antibot-django",
+    ruta: "/codigo-abierto/antibot-django",
+    instalacion: "pip install abitechdev-antibot-django",
+    registro: "PyPI",
+    url: "https://pypi.org/project/abitechdev-antibot-django/",
+  },
+  {
+    nombre: "abitech-antibot-ui",
+    ruta: "/codigo-abierto/antibot",
+    instalacion: "npm i @abitechdev/antibot",
+    registro: "npm",
+    url: "https://www.npmjs.com/package/@abitechdev/antibot",
+  },
+  {
     nombre: "abitech-sso-laravel",
     ruta: "/codigo-abierto/sso-laravel",
     instalacion: "composer require abitechdev/sso-laravel",

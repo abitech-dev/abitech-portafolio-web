@@ -117,7 +117,7 @@ const es = {
     comparto: {
       titulo: "Comparto",
       texto:
-        "Paquetes de código abierto para Laravel y Node.js, listos para usar.",
+        "Paquetes de código abierto para Laravel, Django y JavaScript, listos para usar.",
       enlace: (n: number) => `${n} paquetes`,
     },
     destacados: "Proyectos destacados",
@@ -160,7 +160,7 @@ const es = {
   },
   codigoAbierto: {
     descripcion: (nombre: string) =>
-      `Paquetes de código abierto de ${nombre} para Laravel y Node.js, listos para usar en tus proyectos.`,
+      `Paquetes de código abierto de ${nombre} para Laravel, Django y JavaScript, listos para usar en tus proyectos.`,
     intro: "Paquetes que saqué de mis proyectos para que otros los usen.",
     verEnGithub: "Ver en GitHub",
     verEn: "Ver en",
@@ -351,7 +351,8 @@ const en: Textos = {
     },
     comparto: {
       titulo: "I share",
-      texto: "Open source packages for Laravel and Node.js, ready to use.",
+      texto:
+        "Open source packages for Laravel, Django and JavaScript, ready to use.",
       enlace: (n) => `${n} packages`,
     },
     destacados: "Featured projects",
@@ -393,7 +394,7 @@ const en: Textos = {
   },
   codigoAbierto: {
     descripcion: (nombre) =>
-      `Open source packages by ${nombre} for Laravel and Node.js, ready to use in your projects.`,
+      `Open source packages by ${nombre} for Laravel, Django and JavaScript, ready to use in your projects.`,
     intro: "Packages I extracted from my projects so others can use them.",
     verEnGithub: "View on GitHub",
     verEn: "View on",

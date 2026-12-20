@@ -19,12 +19,12 @@ const idioma = idiomaDeLaRuta(Astro.url.pathname);
 const { sitio, codigoAbierto } = textosDe(idioma);
 const nombre = "package" in paquete ? paquete.package : undefined;
 const repositorio = "repository" in paquete ? paquete.repository : undefined;
-const registro = nombre ? registroDelPaquete(nombre) : undefined;
 const detalle = await getEntry("paquetes", paquete.id);
 if (!detalle) {
   throw new Error(`Falta src/content/paquetes/${paquete.id}.yaml.`);
 }
-const { lema, integra, datos, ejemplo } = detalle.data;
+const { lema, integra, datos, ejemplo, isDesarrollo } = detalle.data;
+const registro = nombre ? registroDelPaquete(nombre, isDesarrollo) : undefined;
 ---
 
 <article class="aparecer mt-6">

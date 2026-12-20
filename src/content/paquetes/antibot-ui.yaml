@@ -1,0 +1,25 @@
+lema:
+  es: Turnstile o reCAPTCHA en cualquier frontend con una sola etiqueta.
+  en: Turnstile or reCAPTCHA in any frontend with a single tag.
+integra: [Cloudflare Turnstile, reCAPTCHA]
+datos:
+  - valor: { es: "3", en: "3" }
+    etiqueta: { es: proveedores, en: providers }
+  - valor: { es: "0", en: "0" }
+    etiqueta: { es: dependencias, en: dependencies }
+  - valor: { es: "21", en: "21" }
+    etiqueta: { es: pruebas, en: tests }
+  - valor: { es: MIT, en: MIT }
+    etiqueta: { es: licencia, en: license }
+ejemplo:
+  archivo: registro.html
+  lenguaje: html
+  codigo: |-
+    <form method="post" action="/registro">
+      <input name="email" type="email" required>
+      <abitech-antibot
+        sitekey="TU_CLAVE_PUBLICA"
+        required
+      ></abitech-antibot>
+      <button>Crear cuenta</button>
+    </form>

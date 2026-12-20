@@ -1,6 +1,7 @@
 lema:
   es: Colecciones de Postman y Bruno con pruebas desde tu OpenAPI.
   en: Postman and Bruno collections with tests from your OpenAPI.
+isDesarrollo: true
 integra: [OpenAPI, Postman, Bruno]
 datos:
   - valor: { es: 22+, en: 22+ }
