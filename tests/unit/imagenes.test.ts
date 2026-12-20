@@ -22,6 +22,8 @@ const CON_LOGO = [
   "antibot-laravel",
   "abitech-sso",
   "abitech-openchasqui",
+  "antibot-django",
+  "antibot-ui",
 ];
 
 function iconosDelSet(set: string): Set<string> {

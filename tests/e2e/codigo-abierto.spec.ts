@@ -16,6 +16,20 @@ const PAQUETES = [
     url: "https://packagist.org/packages/abitechdev/antibot-laravel",
   },
   {
+    nombre: "abitech-antibot-django",
+    ruta: "/codigo-abierto/antibot-django",
+    instalacion: "pip install abitechdev-antibot-django",
+    registro: "PyPI",
+    url: "https://pypi.org/project/abitechdev-antibot-django/",
+  },
+  {
+    nombre: "abitech-antibot-ui",
+    ruta: "/codigo-abierto/antibot",
+    instalacion: "npm i @abitechdev/antibot",
+    registro: "npm",
+    url: "https://www.npmjs.com/package/@abitechdev/antibot",
+  },
+  {
     nombre: "abitech-sso-laravel",
     ruta: "/codigo-abierto/sso-laravel",
     instalacion: "composer require abitechdev/sso-laravel",
@@ -72,6 +86,19 @@ for (const { nombre, ruta, instalacion, registro, url } of PAQUETES) {
     expect((await request.get(imagen)).status()).toBe(200);
   });
 }
+
+test("el logo de cada paquete se ve sin marco", async ({ page }) => {
+  for (const ruta of ["/codigo-abierto", "/codigo-abierto/openchasqui"]) {
+    await page.goto(ruta);
+    const marcos = page.getByRole("article").locator("img").locator("..");
+
+    for (const marco of await marcos.all()) {
+      await expect(marco).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(marco).toHaveCSS("padding", "0px");
+    }
+    expect(await marcos.count()).toBeGreaterThan(0);
+  }
+});
 
 test("en inglés cada paquete tiene su página", async ({ page }) => {
   await page.goto("/en/codigo-abierto");

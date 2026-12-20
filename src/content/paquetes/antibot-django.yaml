@@ -1,0 +1,24 @@
+lema:
+  es: Protege tus formularios de Django de bots con un solo campo.
+  en: Protect your Django forms from bots with a single field.
+integra: [Cloudflare Turnstile, reCAPTCHA]
+datos:
+  - valor: { es: "3", en: "3" }
+    etiqueta: { es: proveedores, en: providers }
+  - valor: { es: 3.10+, en: 3.10+ }
+    etiqueta: { es: Python, en: Python }
+  - valor: { es: 4.2 a 6.0, en: 4.2 to 6.0 }
+    etiqueta: { es: Django, en: Django }
+  - valor: { es: MIT, en: MIT }
+    etiqueta: { es: licencia, en: license }
+ejemplo:
+  archivo: settings.py
+  lenguaje: python
+  codigo: |-
+    INSTALLED_APPS = [..., "abitech_antibot"]
+
+    ANTIBOT = {
+        "PROVIDER": "turnstile",
+        "SECRET": os.environ["TURNSTILE_SECRET"],
+        "HOSTNAMES": ["app.ejemplo.pe"],
+    }

@@ -7,16 +7,19 @@ import { imagenDelProyecto } from "@/lib/imagenes";
 interface Props {
   id: string;
   class?: string | undefined;
+  /** El símbolo de un paquete trae su burbuja y va sin el marco blanco. */
+  isSimbolo?: boolean;
 }
 
-const { id, class: clase } = Astro.props;
+const { id, class: clase, isSimbolo = false } = Astro.props;
 const imagen = imagenDelProyecto(id);
 ---
 
 {imagen.esLogo ? (
   <div
     class:list={[
-      "border-borde grid shrink-0 place-items-center rounded-md border bg-white p-2",
+      "grid shrink-0 place-items-center",
+      !isSimbolo && "border-borde rounded-md border bg-white p-2",
       clase,
     ]}
   >

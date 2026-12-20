@@ -11,14 +11,17 @@ RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build && node scripts/csp.mjs dist csp.caddy
 
-# Caddy se compila con Go y x/net sin vulnerabilidades altas conocidas.
-FROM golang:1.27.4-alpine AS caddy
+# Caddy se compila con Go y módulos sin vulnerabilidades altas conocidas.
+FROM golang:1.27.5-alpine AS caddy
 RUN apk add --no-cache git \
   && go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7 \
   && xcaddy build v2.11.9 --output /usr/bin/caddy \
-    --replace golang.org/x/net=golang.org/x/net@v0.62.0
+    --replace golang.org/x/net=golang.org/x/net@v0.64.0 \
+    --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.2
 
 FROM caddy:2.11.9-alpine
+# La imagen base va detrás de los parches de seguridad de Alpine.
+RUN apk upgrade --no-cache
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 ARG VERSION=local
 COPY Caddyfile /etc/caddy/Caddyfile
