@@ -48,18 +48,28 @@ export function esPaquete(proyecto: Proyecto): boolean {
 }
 
 export interface Registro {
-  nombre: "Packagist" | "npm";
+  nombre: "Packagist" | "npm" | "PyPI";
   comando: string;
   url: string;
 }
 
-/** Trayectoria solo acepta «vendor/nombre» de Composer y «@scope/nombre» de npm. */
-export function registroDelPaquete(paquete: string): Registro {
+/** Trayectoria acepta «vendor/nombre», «@scope/nombre» y el nombre de PyPI. */
+export function registroDelPaquete(
+  paquete: string,
+  isDesarrollo = false,
+): Registro {
   if (paquete.startsWith("@")) {
     return {
       nombre: "npm",
-      comando: "npm i -D",
+      comando: isDesarrollo ? "npm i -D" : "npm i",
       url: `https://www.npmjs.com/package/${paquete}`,
+    };
+  }
+  if (!paquete.includes("/")) {
+    return {
+      nombre: "PyPI",
+      comando: "pip install",
+      url: `https://pypi.org/project/${paquete}/`,
     };
   }
   return {
@@ -72,6 +82,10 @@ export function registroDelPaquete(paquete: string): Registro {
 /** «abitechdev/payments-laravel» se publica en /codigo-abierto/payments-laravel. */
 export function slugDelPaquete(paquete: Proyecto): string {
   const nombre = "package" in paquete ? paquete.package : paquete.id;
+  if (!nombre.includes("/")) {
+    // En PyPI la marca va de prefijo, como en «abitechdev-antibot-django».
+    return nombre.slice(nombre.indexOf("-") + 1);
+  }
   return nombre.split("/").pop() ?? nombre;
 }
 

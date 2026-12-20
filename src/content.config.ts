@@ -25,6 +25,8 @@ const paquetes = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/paquetes" }),
   schema: z.object({
     lema: z.object({ es: z.string().max(70), en: z.string().max(70) }),
+    /** Una herramienta de desarrollo, como una CLI, se instala con -D. */
+    isDesarrollo: z.boolean().default(false),
     integra: z.array(z.string()).min(1),
     datos: z
       .array(z.object({ valor: bilingue, etiqueta: bilingue }))

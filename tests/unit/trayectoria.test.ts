@@ -64,6 +64,12 @@ describe("slugDelPaquete", () => {
       slugDelPaquete({ package: "abitechdev/payments-laravel" } as never),
     ).toBe("payments-laravel");
   });
+
+  it("usa el nombre de PyPI sin la marca", () => {
+    expect(
+      slugDelPaquete({ package: "abitechdev-antibot-django" } as never),
+    ).toBe("antibot-django");
+  });
 });
 
 describe("esPaquete", () => {
@@ -73,6 +79,8 @@ describe("esPaquete", () => {
     expect(paquetes).toEqual([
       "abitech-payments",
       "antibot-laravel",
+      "antibot-django",
+      "antibot-ui",
       "abitech-sso",
       "abitech-openchasqui",
     ]);
@@ -91,8 +99,22 @@ describe("registroDelPaquete", () => {
   it("instala de npm un paquete con scope", () => {
     expect(registroDelPaquete("@ana/colecciones")).toEqual({
       nombre: "npm",
-      comando: "npm i -D",
+      comando: "npm i",
       url: "https://www.npmjs.com/package/@ana/colecciones",
+    });
+  });
+
+  it("instala de npm como dependencia de desarrollo si lo pide", () => {
+    expect(registroDelPaquete("@ana/colecciones", true).comando).toBe(
+      "npm i -D",
+    );
+  });
+
+  it("instala de PyPI un paquete sin vendor ni scope", () => {
+    expect(registroDelPaquete("ana-antibot-django")).toEqual({
+      nombre: "PyPI",
+      comando: "pip install",
+      url: "https://pypi.org/project/ana-antibot-django/",
     });
   });
 });
