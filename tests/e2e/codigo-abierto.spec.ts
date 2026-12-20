@@ -73,6 +73,19 @@ for (const { nombre, ruta, instalacion, registro, url } of PAQUETES) {
   });
 }
 
+test("el logo de cada paquete se ve sin marco", async ({ page }) => {
+  for (const ruta of ["/codigo-abierto", "/codigo-abierto/openchasqui"]) {
+    await page.goto(ruta);
+    const marcos = page.getByRole("article").locator("img").locator("..");
+
+    for (const marco of await marcos.all()) {
+      await expect(marco).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(marco).toHaveCSS("padding", "0px");
+    }
+    expect(await marcos.count()).toBeGreaterThan(0);
+  }
+});
+
 test("en inglés cada paquete tiene su página", async ({ page }) => {
   await page.goto("/en/codigo-abierto");
   await page.getByRole("link", { name: "abitech-antibot-laravel" }).click();
