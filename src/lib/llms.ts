@@ -42,7 +42,7 @@ export function llmsTxt(
     enlace(
       "Código abierto",
       url("/codigo-abierto"),
-      "paquetes para Laravel y Node.js",
+      "paquetes para Laravel, Django y JavaScript",
     ),
     enlace("Sobre mí", url("/sobre-mi")),
     enlace("Contacto", url("/contacto")),
